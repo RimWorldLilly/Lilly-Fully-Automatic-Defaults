@@ -1,0 +1,6 @@
+v1.1.2
+- [기능] FullyAutomaticGrowingZone의 신규 재배 구역에 자동 파종/수확/저장 기본값 옵션을 추가.
+- [기능] FullyAutomaticHydroponics의 신규 수경재배기에 자동 파종/수확/저장 기본값 옵션을 추가.
+- [호환성] 기존 저장 데이터의 구역/건물별 설정은 유지하고 Sync Sow에는 개입하지 않음.
+- [빌드] RimWorld 1.7/.NET 10 프로젝트와 상대경로 Build.bat 추가.
+- [문서] 프로젝트 README 및 AI 인수인계 문서 추가.
