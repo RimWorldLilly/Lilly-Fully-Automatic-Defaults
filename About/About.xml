@@ -3,35 +3,45 @@
   <name>Lilly - Fully Automatic Defaults</name>
   <author>Lilly</author>
   <packageId>Lilly.FullyAutomaticDefaults</packageId>
-  <modVersion IgnoreIfNoMatchingField="True">1.1.2</modVersion>
-  <supportedVersions>
-    <li>1.7</li>
-  </supportedVersions>
-  <description>
-A compatibility patch for FullyAutomaticGrowingZone and FullyAutomaticHydroponics.
-
-Adds six independent Mod Settings defaults for Auto Sow, Auto Harvest, and Auto Store in each original mod. All six settings are enabled by default.
-
-Defaults are applied to newly created growing zones and newly constructed hydroponics components. Existing saved per-zone and per-building settings are preserved. Sync Sow is not changed.
-  </description>
-  <loadAfter>
-    <li>brrainz.harmony</li>
-    <li>Jeremie.Fully.Automatic.GrowingZone</li>
-    <li>Jeremie.Fully.Automatic.Hydroponics</li>
-  </loadAfter>
+  <url>https://github.com/RimWorldLilly/Lilly-Fully-Automatic-Defaults</url>
+  <modVersion IgnoreIfNoMatchingField="True">1.1.4</modVersion>
+  <supportedVersions><li>1.7</li></supportedVersions>
   <modDependencies>
-    <li>
-      <packageId>brrainz.harmony</packageId>
-      <displayName>Harmony</displayName>
-      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
-    </li>
-    <li>
-      <packageId>Jeremie.Fully.Automatic.GrowingZone</packageId>
-      <displayName>FullyAutomaticGrowingZone</displayName>
-    </li>
-    <li>
-      <packageId>Jeremie.Fully.Automatic.Hydroponics</packageId>
-      <displayName>FullyAutomaticHydroponics</displayName>
-    </li>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>
+    <li><packageId>Jeremie.Fully.Automatic.GrowingZone</packageId><displayName>FullyAutomaticGrowingZone</displayName></li>
+    <li><packageId>Jeremie.Fully.Automatic.Hydroponics</packageId><displayName>FullyAutomaticHydroponics</displayName></li>
   </modDependencies>
+  <loadAfter><li>brrainz.harmony</li><li>Jeremie.Fully.Automatic.GrowingZone</li><li>Jeremie.Fully.Automatic.Hydroponics</li></loadAfter>
+  <description>FullyAutomaticGrowingZone 및 FullyAutomaticHydroponics의 새 재배 구역·수경재배기에 적용할 기본 자동화 설정을 사용자가 개별 지정할 수 있게 하는 RimWorld 1.7 호환 패치입니다. 두 원본 모드의 기존 설정을 덮어쓰지 않고, 새로 생성되는 대상에만 지정한 기본값을 적용합니다.
+
+[모드 설정]
+• 완전자동 재배 구역(FullyAutomaticGrowingZone): 자동 파종(Auto Sow), 자동 수확(Auto Harvest), 자동 저장(Auto Store)을 각각 켜거나 끌 수 있습니다.
+• 완전자동 수경재배기(FullyAutomaticHydroponics): 자동 파종, 자동 수확, 자동 저장을 별도로 설정할 수 있습니다.
+• 총 6개 설정은 서로 독립적이며 기본값은 모두 켜짐입니다.
+
+[적용 시점 및 기존 데이터 보호]
+• 새 Growing Zone에 셀이 처음 추가될 때 설정한 자동화 기본값을 적용합니다.
+• 새 수경재배기 컴포넌트가 생성될 때 설정한 자동화 기본값을 적용합니다.
+• 세이브 로딩 중 기존 구역이나 건물의 값을 기본값으로 다시 덮어쓰지 않습니다. 이미 저장된 개별 구역·건물 설정은 유지됩니다.
+• 원본 모드의 Sync Sow 기능은 변경하지 않습니다.
+• 이 모드는 원본 모드를 수정하거나 대체하지 않고 Harmony 패치로 기본값만 연결합니다.
+
+[의존성]
+Harmony, FullyAutomaticGrowingZone, FullyAutomaticHydroponics가 모두 필요합니다. 한쪽 원본 모드가 로드되지 않으면 해당 기능의 기본값 패치를 건너뜁니다.
+
+English
+A RimWorld 1.7 compatibility patch that lets you choose the default automation options for newly created growing zones and newly constructed hydroponics components in FullyAutomaticGrowingZone and FullyAutomaticHydroponics.
+
+[Settings]
+Six independent checkboxes are available in Mod Settings:
+• FullyAutomaticGrowingZone: Auto Sow, Auto Harvest, Auto Store.
+• FullyAutomaticHydroponics: Auto Sow, Auto Harvest, Auto Store.
+All six options are enabled by default.
+
+[When defaults are applied]
+The growing-zone defaults are applied when a new zone receives its first cell. The hydroponics defaults are applied when a new hydroponics component is initialized. Existing saved settings on zones and buildings are preserved; the patch does not overwrite them during save loading. The original Sync Sow behavior is not changed.
+
+This mod does not replace or modify the original mods. It connects the selected defaults through Harmony patches. Harmony, FullyAutomaticGrowingZone, and FullyAutomaticHydroponics are required. If one original mod is not loaded, the corresponding defaults are skipped.
+
+More details &amp; source code: https://github.com/RimWorldLilly/Lilly-Fully-Automatic-Defaults#readme</description>
 </ModMetaData>
