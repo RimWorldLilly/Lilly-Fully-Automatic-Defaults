@@ -5,7 +5,7 @@
   <packageId>Lilly.FullyAutomaticDefaults</packageId>
   <url>https://github.com/RimWorldLilly/Lilly-Fully-Automatic-Defaults</url>
   <modIconPath>Lilly_64</modIconPath>
-  <modVersion IgnoreIfNoMatchingField="True">1.1.4</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.1.5</modVersion>
   <supportedVersions><li>1.7</li></supportedVersions>
   <modDependencies>
     <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>
@@ -43,6 +43,16 @@ All six options are enabled by default.
 The growing-zone defaults are applied when a new zone receives its first cell. The hydroponics defaults are applied when a new hydroponics component is initialized. Existing saved settings on zones and buildings are preserved; the patch does not overwrite them during save loading. The original Sync Sow behavior is not changed.
 
 This mod does not replace or modify the original mods. It connects the selected defaults through Harmony patches. Harmony, FullyAutomaticGrowingZone, and FullyAutomaticHydroponics are required. If one original mod is not loaded, the corresponding defaults are skipped.
+
+[저작권 및 라이선스]
+저작권자: Copyright (C) 2026 Lilly
+라이선스: GNU General Public License v3.0 only (GPL-3.0-only)
+라이선스 전문: https://github.com/RimWorldLilly/Lilly-Fully-Automatic-Defaults/blob/main/LICENSE
+
+[Copyright &amp; License]
+Copyright holder: Copyright (C) 2026 Lilly
+License: GNU General Public License v3.0 only (GPL-3.0-only)
+Full license text: https://github.com/RimWorldLilly/Lilly-Fully-Automatic-Defaults/blob/main/LICENSE
 
 More details &amp; source code: https://github.com/RimWorldLilly/Lilly-Fully-Automatic-Defaults#readme</description>
 </ModMetaData>
