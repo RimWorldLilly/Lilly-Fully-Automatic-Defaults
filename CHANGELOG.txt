@@ -1,3 +1,6 @@
+v1.1.10
+- [빌드] Windows/.NET 10 GitHub Actions 빌드 및 Assemblies DLL 자동 반영 워크플로 추가.
+
 v1.1.9
 - [수정] ZoneManager.DeregisterZone Harmony prefix의 매개변수 이름을 원본 API와 일치시켜 삭제 추적 해제 패치가 올바르게 연결되도록 수정.
 
