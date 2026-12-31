@@ -22,9 +22,9 @@ namespace Lilly.FullyAutomaticDefaults
                 : AccessTools.Method(typeof(Map), "GetComponent", new System.Type[0])
                     ?.MakeGenericMethod(ManagerType);
 
-        public static void PrefixZoneRemoval(Zone zone)
+        public static void PrefixZoneRemoval(Zone oldZone)
         {
-            Zone_Growing growingZone = zone as Zone_Growing;
+            Zone_Growing growingZone = oldZone as Zone_Growing;
             if (growingZone == null)
                 return;
 

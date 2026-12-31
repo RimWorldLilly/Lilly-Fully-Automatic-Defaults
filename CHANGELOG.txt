@@ -1,3 +1,6 @@
+v1.1.9
+- [수정] ZoneManager.DeregisterZone Harmony prefix의 매개변수 이름을 원본 API와 일치시켜 삭제 추적 해제 패치가 올바르게 연결되도록 수정.
+
 v1.1.8
 - [수정] 초기화된 재배 구역 추적을 맵별 약한 참조로 관리하고, ZoneManager.DeregisterZone에서 삭제된 구역 참조를 즉시 해제.
 
