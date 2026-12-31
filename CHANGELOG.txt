@@ -1,4 +1,5 @@
-v1.1.11
+v1.1.12
+- [빌드] GitHub Actions에서 .NET 10 Release DLL 빌드 및 Assemblies 자동 반영
 - [문서] Windows/.NET 10 자동 빌드와 성공 시 Assemblies DLL 및 버전·변경 이력 자동 반영 절차 안내.
 
 v1.1.10
@@ -26,3 +27,4 @@ v1.1.2
 - [호환성] 기존 저장 데이터의 구역/건물별 설정은 유지하고 Sync Sow에는 개입하지 않음.
 - [빌드] RimWorld 1.7/.NET 10 프로젝트와 상대경로 Build.bat 추가.
 - [문서] 프로젝트 README 및 AI 인수인계 문서 추가.
+
