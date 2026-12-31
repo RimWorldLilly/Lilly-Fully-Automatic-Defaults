@@ -11,6 +11,7 @@ namespace Lilly.FullyAutomaticDefaults
         public static void Install(Harmony harmony)
         {
             InstallGrowingZonePatch(harmony);
+            InstallGrowingZoneRemovalPatch(harmony);
             InstallHydroponicsPatch(harmony);
         }
 
@@ -32,6 +33,26 @@ namespace Lilly.FullyAutomaticDefaults
             }
 
             harmony.Patch(target, postfix: new HarmonyMethod(postfix));
+        }
+
+        private static void InstallGrowingZoneRemovalPatch(Harmony harmony)
+        {
+            MethodInfo target = AccessTools.Method(
+                typeof(ZoneManager),
+                "DeregisterZone",
+                new[] { typeof(Zone) });
+
+            MethodInfo prefix = AccessTools.Method(
+                typeof(Patch_GrowingZoneDefaults),
+                nameof(Patch_GrowingZoneDefaults.PrefixZoneRemoval));
+
+            if (target == null || prefix == null)
+            {
+                Log.Warning("[Lilly Fully Automatic Defaults] Could not locate ZoneManager.DeregisterZone; zone tracking will be released when its map is collected.");
+                return;
+            }
+
+            harmony.Patch(target, prefix: new HarmonyMethod(prefix));
         }
 
         private static void InstallHydroponicsPatch(Harmony harmony)

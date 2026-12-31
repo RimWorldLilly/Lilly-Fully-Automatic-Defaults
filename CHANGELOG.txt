@@ -1,3 +1,6 @@
+v1.1.8
+- [수정] 초기화된 재배 구역 추적을 맵별 약한 참조로 관리하고, ZoneManager.DeregisterZone에서 삭제된 구역 참조를 즉시 해제.
+
 v1.1.7
 - Update
 

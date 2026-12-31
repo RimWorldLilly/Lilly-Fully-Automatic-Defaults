@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Reflection;
 using HarmonyLib;
 using RimWorld;
@@ -8,8 +9,9 @@ namespace Lilly.FullyAutomaticDefaults
 {
     internal static class Patch_GrowingZoneDefaults
     {
-        private static readonly HashSet<Zone_Growing> InitializedZones =
-            new HashSet<Zone_Growing>();
+        // Keep initialized zones grouped by map without retaining unloaded maps.
+        private static readonly ConditionalWeakTable<Map, HashSet<Zone_Growing>> InitializedZonesByMap =
+            new ConditionalWeakTable<Map, HashSet<Zone_Growing>>();
 
         private static readonly System.Type ManagerType =
             AccessTools.TypeByName("FullyAutomaticGrowingZone.FullyAutomaticGrowingZoneManager");
@@ -19,6 +21,21 @@ namespace Lilly.FullyAutomaticDefaults
                 ? null
                 : AccessTools.Method(typeof(Map), "GetComponent", new System.Type[0])
                     ?.MakeGenericMethod(ManagerType);
+
+        public static void PrefixZoneRemoval(Zone zone)
+        {
+            Zone_Growing growingZone = zone as Zone_Growing;
+            if (growingZone == null)
+                return;
+
+            Map map = growingZone.Map;
+            if (map == null)
+                return;
+
+            HashSet<Zone_Growing> initializedZones;
+            if (InitializedZonesByMap.TryGetValue(map, out initializedZones))
+                initializedZones.Remove(growingZone);
+        }
 
         public static void Postfix(Zone_Growing __instance, IntVec3 c)
         {
@@ -32,11 +49,15 @@ namespace Lilly.FullyAutomaticDefaults
                 return;
 
             object manager = GetManagerMethod.Invoke(map, null);
-            if (manager == null || !InitializedZones.Add(__instance))
+            if (manager == null)
                 return;
 
             FullyAutomaticDefaultsSettings settings = LillyFullyAutomaticDefaultsMod.Settings;
             if (settings == null)
+                return;
+
+            HashSet<Zone_Growing> initializedZones = InitializedZonesByMap.GetOrCreateValue(map);
+            if (!initializedZones.Add(__instance))
                 return;
 
             bool changed = false;
