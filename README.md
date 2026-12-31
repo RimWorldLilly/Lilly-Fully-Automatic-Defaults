@@ -34,3 +34,6 @@ Run `Build.bat` from this repository's root. The output is:
 The project uses the RimWorld 1.7 game-root `Assembly-CSharp.dll`, `UnityStubs.dll`, and the Harmony 3.0 assembly. It uses reflection to integrate with the two optional-feature source types; their DLLs do not need to be compile-time references.
 
 See `AI_WORK_GUIDE.md` for implementation notes and handoff instructions.
+## Automated build
+
+Every push runs the Windows/.NET SDK 10 GitHub Actions build. Successful builds update `Assemblies/Lilly.FullyAutomaticDefaults.dll` and the mod version/changelog metadata.

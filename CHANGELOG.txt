@@ -1,3 +1,6 @@
+v1.1.11
+- [문서] Windows/.NET 10 자동 빌드와 성공 시 Assemblies DLL 및 버전·변경 이력 자동 반영 절차 안내.
+
 v1.1.10
 - [빌드] Windows/.NET 10 GitHub Actions 빌드 및 Assemblies DLL 자동 반영 워크플로 추가.
 
