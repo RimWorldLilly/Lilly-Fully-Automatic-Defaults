@@ -3,6 +3,8 @@ name: Build Lilly Fully Automatic Defaults
 on:
   push:
     branches: ["**"]
+    paths:
+      - "**/*.cs"
   workflow_dispatch:
 
 permissions:
